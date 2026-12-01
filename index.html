@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Session Planner</title>
+<style>
+body{font-family:Arial;background:#eff6ff;padding:25px}
+main{max-width:500px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#1d4ed8;color:white;border:0;cursor:pointer}
+.stat{background:#dbeafe;padding:14px;border-radius:8px}
+li{background:#eff6ff;padding:12px;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Study Session Planner</h1>
+<input id="subject" placeholder="Subject name">
+<input id="date" type="date">
+<input id="duration" type="number" min="1" step="1" placeholder="Study duration (minutes)">
+<button id="add">Save Study Session</button>
+<div class="stat">
+<h3 id="sessions">Total Sessions: 0</h3>
+<h3 id="hours">Total Study Time: 0 hours</h3>
+</div>
+<h3>Study History</h3>
+<ul id="list"></ul>
+</main>
+<script>
+const subject=document.getElementById("subject");
+const date=document.getElementById("date");
+const duration=document.getElementById("duration");
+const list=document.getElementById("list");
+const sessions=document.getElementById("sessions");
+const hours=document.getElementById("hours");
+
+let records=JSON.parse(localStorage.getItem("studySessions")||"[]");
+
+function save(){
+localStorage.setItem("studySessions",JSON.stringify(records));
+render();
+}
+function render(){
+list.innerHTML="";
+let total=0;
+records.forEach((record,index)=>{
+total+=record.minutes;
+const li=document.createElement("li");
+li.textContent=record.subject+" — "+record.date+
+" — "+record.minutes+" minutes";
+const del=document.createElement("button");
+del.textContent="Delete";
+del.onclick=()=>{
+records.splice(index,1);
+save();
+};
+li.append(del);
+list.append(li);
+});
+sessions.textContent="Total Sessions: "+records.length;
+hours.textContent="Total Study Time: "+(total/60).toFixed(2)+" hours";
+}
+document.getElementById("add").onclick=()=>{
+const name=subject.value.trim();
+const minutes=Number(duration.value);
+if(!name||!date.value||duration.value===""||
+!Number.isInteger(minutes)||minutes<1){
+alert("Enter valid study session details.");
+return;
+}
+records.push({
+subject:name,
+date:date.value,
+minutes:minutes
+});
+subject.value="";
+duration.value="";
+save();
+};
+render();
+</script>
+</main>
+</body>
+</html>
