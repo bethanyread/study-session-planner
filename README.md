@@ -10,3 +10,5 @@ A simple application for planning study sessions.
 
 ## Purpose
 To help students organize their study time.
+## Usage
+Choose study subjects and organize them into a convenient schedule.
