@@ -12,3 +12,5 @@ A simple application for planning study sessions.
 To help students organize their study time.
 ## Usage
 Choose study subjects and organize them into a convenient schedule.
+## Project Goals
+Encourage structured and consistent study planning.
