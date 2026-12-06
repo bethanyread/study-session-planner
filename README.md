@@ -14,3 +14,6 @@ To help students organize their study time.
 Choose study subjects and organize them into a convenient schedule.
 ## Project Goals
 Encourage structured and consistent study planning.
+## Key Benefits
+- Structured study schedules
+- Better time organization
