@@ -17,3 +17,5 @@ Encourage structured and consistent study planning.
 ## Key Benefits
 - Structured study schedules
 - Better time organization
+## Future Improvements
+- Add subject priority settings.
