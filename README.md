@@ -19,3 +19,5 @@ Encourage structured and consistent study planning.
 - Better time organization
 ## Future Improvements
 - Add subject priority settings.
+## Usage Tips
+Allocate study time according to subject difficulty.
