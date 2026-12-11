@@ -21,3 +21,5 @@ Encourage structured and consistent study planning.
 - Add subject priority settings.
 ## Usage Tips
 Allocate study time according to subject difficulty.
+## Maintenance Notes
+Review study schedule and duration handling.
